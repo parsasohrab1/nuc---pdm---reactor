@@ -32,12 +32,21 @@ npm-debug.log*
 # Data & models (generated at runtime)
 data/raw/*.csv
 data/raw/*.parquet
+data/raw/nrc/*.txt
+data/raw/eia/*
+data/processed/
 data/models/*.h5
 data/models/*.onnx
 data/backups/
 !data/raw/.gitkeep
+!data/raw/nrc/.gitkeep
+!data/raw/eia/.gitkeep
 !data/models/.gitkeep
 !data/backups/.gitkeep
+# Keep provenance + committed results
+!data/provenance.json
+!results/results.json
+!results/figures/*.png
 
 # IDE
 .idea/
