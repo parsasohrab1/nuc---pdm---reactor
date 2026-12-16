@@ -2,18 +2,19 @@
 ## Investment / Acceleration Application Draft
 
 **Investor:** MSTID Fund (Mobarakeh Steel Technology and Innovation Development)  
-**Repository currently identified:** https://github.com/parsasohrab1/nuc---pdm---reactor  
+**Steel-specific product workspace (staged):** https://github.com/parsasohrab1/i-petro/tree/main/VCs/MSTID/SteelMindAI  
+**Legacy reference only (not for submission):** https://github.com/parsasohrab1/nuc---pdm---reactor  
 **Official website:** https://mstid.com/  
 **Potential ecosystem route:** Delta-V accelerator / MSTID innovation network; confirm current application channel with MSTID.
 
-## 1. Critical product-repository qualification
-The currently matched repository is explicitly **PdM-Nuclear**, describing predictive maintenance for nuclear reactor systems. It is not yet a general industrial predictive-maintenance product. For MSTID, do not submit the nuclear-branded repository as though it were a steel-industry product. Create or adapt a separate industrial product package for rotating machinery, pumps, motors, compressors, fans, gearboxes and critical production-line assets, with sector-specific data and safety boundaries.
+## 1. Product decision and repository qualification
+The previously matched repository is explicitly **PdM-Nuclear**, describing predictive maintenance for nuclear reactor systems. It must not be submitted as a steel-industry product. A separate steel-specific product named **SteelMind AI** has now been staged in the i-petro workspace. It focuses on motors, pumps, fans, compressors, gearboxes, bearings and rolling-mill auxiliary drives, with read-only historian/CMMS integration and an advisory-only safety boundary.
 
-## 2. Executive summary (proposed industrial version)
-An industrial AI condition-monitoring and predictive-maintenance platform that combines time-series anomaly detection, remaining-useful-life estimation, explainable alerts and maintenance dashboards. It should integrate with historian/SCADA/CMMS systems in read-only mode for the initial pilot.
+## 2. Executive summary — SteelMind AI
+SteelMind AI is an industrial condition-monitoring and predictive-maintenance platform for steel-plant rotating assets. It combines time-series anomaly detection, explainable alerts, asset-risk ranking and (only where sufficient degradation history exists) remaining-useful-life estimation. Initial deployment is read-only and advisory-only.
 
-## 3. Strategic fit
-MSTID's stated mission is to invest in technology companies addressing challenges in the Mobarakeh Steel Group and to support commercialization, industrial access and innovation ecosystem development. Public materials describe mechanisms including project participation, share purchase, joint investment, market access and financing through research/technology funds. Historical Delta-V programmes show investments in industrial/energy/environmental, industrial IoT, automation and instrumentation; those historical amounts are not a current public ticket promise.
+## 3. Strategic fit and evidence
+MSTID's stated mission and public innovation activity point to steel-industry Industry 4.0, AI/ML, industrial IoT, energy optimisation, supply-chain resilience and industrial robotics/cobots. SteelMind fits the AI/IoT/asset-reliability intersection. Public calls have included industrial robots/cobots for heavy and steel industries; historic themes are evidence of strategic adjacency, not proof of a currently open call or investment ticket.
 
 ## 4. Proposed steel-industry pilot
 Select one asset class and one plant area (e.g., pump/motor train, fan, compressor or gearbox). Collect vibration, temperature, current, load, speed and maintenance history. Run anomaly detection in shadow/read-only mode, have maintenance experts label alerts and compare with work orders.
