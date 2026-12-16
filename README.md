@@ -1,10 +1,43 @@
+# Reactor Predictive Maintenance (nuc-pdm)
+
+Open-data **anomaly / early-warning** software study for US commercial reactor **daily power-status** time series (PdM framing).  
+Author tooling and API stack live under `backend/`; maturity level 5 evidence is produced by a single reproducible command on public NRC/EIA data.
+
+**Not** plant SCADA deployment, **not** closed-loop control, **not** export-controlled design content. Sibling HMI/open-set nuclear papers use different tasks (display naming / open-set classification), not this status-series PdM framing.
+
+## Maturity level 5 evidence
+
+| Item | Detail |
+|------|--------|
+| Real public data | **EIA** `NUC_STATUS` daily % outage → power % (2007–2026, 170 units); **US NRC** Power Reactor Status last ~365 days (95 units) |
+| Download | `python3 scripts/run_maturity5_eval.py` (downloads if missing) |
+| Source URLs | NRC: https://www.nrc.gov/reading-rm/doc-collections/event-status/reactor-status/PowerReactorStatusForLast365Days.txt · EIA: https://www.eia.gov/opendata/bulk/NUC_STATUS.zip |
+| Licence | US federal public / EIA open data (research citation) |
+| Checksums | `data/provenance.json` (SHA-256 + download UTC) |
+| One-command reproduce | `python3 scripts/run_maturity5_eval.py` → `results/results.json` + `results/figures/` |
+| Held-out / external | Temporal test on EIA **2024+**; 15 held-out units; transfer to **NRC-365** with EIA-trained detectors |
+| Baselines | Threshold (100−power), EWMA residual, Isolation Forest, window dense autoencoder |
+| Uncertainty | Bootstrap 95% CIs on unit-level event recall / FAR |
+| Headline (from `results/results.json`) | Temporal event recall (lead ≤3 d): **EWMA ≈ 0.28** [0.23, 0.34]; threshold ≈ 0.24; IF ≈ 0.11; AE ≈ 0.10. NRC-365 EWMA event recall ≈ 0.38. Day-ranking PR-AUC remains low (≈0.05–0.08) — honest limit of daily status precursors for abrupt derates. |
+| Limits | Labels from the same public status series; EIA derives from NRC; daily resolution only; no plant deployment claims |
+
+```bash
+pip install -r requirements.txt
+python3 -m pytest backend/tests -q
+python3 scripts/run_maturity5_eval.py
+```
+
+Figures: `results/figures/fig1_example_unit_alerts.png` … `fig5_power_distribution.png`.
+
+---
+
 # Software Requirements Specification (SRS)
 
 ## For the PdM-Nuclear System (Predictive Maintenance for Nuclear Reactor)
 
-**Version:** 1.0
-**Date:** 2026-05-30
-**Status:** Initial draft
+**Version:** 1.1  
+**Date:** 2026-05-30 (SRS) / 2026-12-15 (maturity level 5 public-data path)  
+**Status:** SRS retained for product history; **validated claims** are those in the maturity level 5 section above (public status series only).
 
 ---
 

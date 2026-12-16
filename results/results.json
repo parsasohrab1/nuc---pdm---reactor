@@ -1,0 +1,551 @@
+{
+  "product": "nuc-pdm",
+  "maturity_level": 5,
+  "generated_utc": "2026-12-15T06:59:31Z",
+  "framing": "Open-data anomaly / early-warning study on public US reactor daily power-status time series. Methods paper only \u2014 not plant deployment, not closed-loop control, no export-controlled design content.",
+  "datasets": {
+    "eia_nuc_status": {
+      "name": "EIA NUC_STATUS OUT_PCT\u2192power%",
+      "n_rows": 1142046,
+      "n_units": 170,
+      "date_min": "2007-01-01",
+      "date_max": "2026-12-14",
+      "n_onsets": 4045,
+      "pre_event_rate": 0.01062391532390114,
+      "mean_power_pct": 89.98307546280974
+    },
+    "nrc_365": {
+      "name": "NRC Power Reactor Status last ~365 days",
+      "n_rows": 34580,
+      "n_units": 95,
+      "date_min": "2025-12-15",
+      "date_max": "2026-12-14",
+      "n_onsets": 87,
+      "pre_event_rate": 0.007518796992481203,
+      "mean_power_pct": 90.77666281087333
+    },
+    "provenance": {
+      "downloaded_utc": "2026-12-15T06:55:52Z",
+      "datasets": [
+        {
+          "name": "PowerReactorStatusForLast365Days.txt",
+          "url": "https://www.nrc.gov/reading-rm/doc-collections/event-status/reactor-status/PowerReactorStatusForLast365Days.txt",
+          "local_path": "/workspace/data/raw/nrc/PowerReactorStatusForLast365Days.txt",
+          "sha256": "81341ae8a744912009f24b4f72e57004e710d61e5de2471a50b3bae5b050e2d4",
+          "downloaded_utc": "2026-12-15T06:55:52Z",
+          "licence_note": "US federal public data (NRC status reports / EIA open data). No redistribution restrictions identified for research use; cite NRC and EIA as sources.",
+          "bytes": 1313700
+        },
+        {
+          "name": "NUC_STATUS.zip",
+          "url": "https://www.eia.gov/opendata/bulk/NUC_STATUS.zip",
+          "local_path": "/workspace/data/raw/eia/NUC_STATUS.zip",
+          "sha256": "d9c723c62b17f3f15884da51f9029b6c6d70db0e7d942d3242505ae8db741239",
+          "downloaded_utc": "2026-12-15T06:55:52Z",
+          "licence_note": "US federal public data (NRC status reports / EIA open data). No redistribution restrictions identified for research use; cite NRC and EIA as sources.",
+          "bytes": 10871781
+        }
+      ],
+      "eia_extracted_txt_sha256": "09e3a73c440b2c53106d6768d8902b4955e7673fe0ca78f6c43d4879cc66aeaa"
+    }
+  },
+  "task": {
+    "onset_rule": "power drops from >=90.0% prior day to <=50.0%",
+    "lead_days": 3,
+    "window": 14,
+    "target_calibration_far": 0.02,
+    "train_end": "2022-12-31",
+    "calibration_year": "2023",
+    "test_start": "2024-01-01"
+  },
+  "thresholds": {
+    "threshold_below_100": 5.0,
+    "ewma_residual": 1.4496394755565585,
+    "isolation_forest": 0.17855917675749344,
+    "window_autoencoder": 0.0001956018537402517
+  },
+  "temporal_heldout_eia": {
+    "threshold_below_100": {
+      "event_recall": {
+        "mean": 0.24445346320346317,
+        "ci95": [
+          0.20121392496392496,
+          0.2968206619769119
+        ],
+        "n": 132
+      },
+      "mean_lead_days": {
+        "mean": 2.5822784810126582,
+        "ci95": [
+          2.430063291139241,
+          2.731170886075949
+        ],
+        "n": 79
+      },
+      "day_false_alarm_rate": {
+        "mean": 0.15536722179756585,
+        "ci95": [
+          0.13612341237985728,
+          0.17766179070227126
+        ],
+        "n": 149
+      },
+      "ranking": {
+        "pr_auc": 0.05214411594405885,
+        "roc_auc": 0.6284448918695144,
+        "n_pos": 1399,
+        "n_neg": 123475
+      },
+      "n_units_scored": 149
+    },
+    "ewma_residual": {
+      "event_recall": {
+        "mean": 0.28158369408369405,
+        "ci95": [
+          0.23395968614718612,
+          0.33591765873015866
+        ],
+        "n": 132
+      },
+      "mean_lead_days": {
+        "mean": 2.457805907172996,
+        "ci95": [
+          2.314240506329114,
+          2.608808016877637
+        ],
+        "n": 79
+      },
+      "day_false_alarm_rate": {
+        "mean": 0.09556189534556424,
+        "ci95": [
+          0.09034244022888467,
+          0.10126083029913154
+        ],
+        "n": 149
+      },
+      "ranking": {
+        "pr_auc": 0.04712415330324113,
+        "roc_auc": 0.5699116092670827,
+        "n_pos": 1399,
+        "n_neg": 123475
+      },
+      "n_units_scored": 149
+    },
+    "isolation_forest": {
+      "event_recall": {
+        "mean": 0.11441197691197691,
+        "ci95": [
+          0.07927128427128427,
+          0.15200081168831167
+        ],
+        "n": 132
+      },
+      "mean_lead_days": {
+        "mean": 2.8632478632478633,
+        "ci95": [
+          2.730769230769231,
+          2.9723290598290597
+        ],
+        "n": 39
+      },
+      "day_false_alarm_rate": {
+        "mean": 0.14752749641898422,
+        "ci95": [
+          0.1275744957885407,
+          0.1702797171529761
+        ],
+        "n": 149
+      },
+      "ranking": {
+        "pr_auc": 0.024030330823994785,
+        "roc_auc": 0.6339600828463219,
+        "n_pos": 1399,
+        "n_neg": 123475
+      },
+      "n_units_scored": 149
+    },
+    "window_autoencoder": {
+      "event_recall": {
+        "mean": 0.10130772005772004,
+        "ci95": [
+          0.07090909090909091,
+          0.13831867784992785
+        ],
+        "n": 132
+      },
+      "mean_lead_days": {
+        "mean": 2.2916666666666665,
+        "ci95": [
+          2.0694444444444446,
+          2.5416666666666665
+        ],
+        "n": 36
+      },
+      "day_false_alarm_rate": {
+        "mean": 0.13915351007902416,
+        "ci95": [
+          0.12227861834819431,
+          0.1582858395430118
+        ],
+        "n": 149
+      },
+      "ranking": {
+        "pr_auc": 0.028217983490463023,
+        "roc_auc": 0.6188522649663999,
+        "n_pos": 1399,
+        "n_neg": 123475
+      },
+      "n_units_scored": 149
+    }
+  },
+  "heldout_units_eia": {
+    "units": [
+      "Catawba",
+      "Comanche Peak 1",
+      "Diablo Canyon",
+      "Grand Gulf 1",
+      "H B Robinson 2",
+      "Joseph M Farley 2",
+      "McGuire 2",
+      "PSEG Salem Generating Station",
+      "Peach Bottom 3",
+      "Perry",
+      "Pilgrim Nuclear Power Station 1",
+      "Prairie Island",
+      "Sequoyah",
+      "South Texas Project 1",
+      "Vermont Yankee 1"
+    ],
+    "metrics": {
+      "threshold_below_100": {
+        "event_recall": {
+          "mean": 0.2551282051282051,
+          "ci95": [
+            0.1282051282051282,
+            0.37692307692307686
+          ],
+          "n": 13
+        },
+        "mean_lead_days": {
+          "mean": 2.3125,
+          "ci95": [
+            1.6875,
+            2.8125
+          ],
+          "n": 8
+        },
+        "day_false_alarm_rate": {
+          "mean": 0.1644709151700297,
+          "ci95": [
+            0.11267934449530226,
+            0.22931144634059422
+          ],
+          "n": 13
+        },
+        "ranking": {
+          "pr_auc": 0.05987366749125882,
+          "roc_auc": 0.6350405285768193,
+          "n_pos": 141,
+          "n_neg": 11728
+        },
+        "n_units_scored": 13
+      },
+      "ewma_residual": {
+        "event_recall": {
+          "mean": 0.3064102564102564,
+          "ci95": [
+            0.17820512820512818,
+            0.4346153846153846
+          ],
+          "n": 13
+        },
+        "mean_lead_days": {
+          "mean": 2.111111111111111,
+          "ci95": [
+            1.5555555555555556,
+            2.7249999999999974
+          ],
+          "n": 9
+        },
+        "day_false_alarm_rate": {
+          "mean": 0.09957935317468039,
+          "ci95": [
+            0.08223064798543207,
+            0.11662616821847742
+          ],
+          "n": 13
+        },
+        "ranking": {
+          "pr_auc": 0.0517889073878744,
+          "roc_auc": 0.6082225479666773,
+          "n_pos": 141,
+          "n_neg": 11728
+        },
+        "n_units_scored": 13
+      },
+      "isolation_forest": {
+        "event_recall": {
+          "mean": 0.11794871794871795,
+          "ci95": [
+            0.02564102564102564,
+            0.2358974358974359
+          ],
+          "n": 13
+        },
+        "mean_lead_days": {
+          "mean": 3.0,
+          "ci95": [
+            3.0,
+            3.0
+          ],
+          "n": 4
+        },
+        "day_false_alarm_rate": {
+          "mean": 0.153740749795127,
+          "ci95": [
+            0.10615970068954673,
+            0.21714291848535272
+          ],
+          "n": 13
+        },
+        "ranking": {
+          "pr_auc": 0.029371650323062465,
+          "roc_auc": 0.5903444989501998,
+          "n_pos": 141,
+          "n_neg": 11728
+        },
+        "n_units_scored": 13
+      },
+      "window_autoencoder": {
+        "event_recall": {
+          "mean": 0.041025641025641026,
+          "ci95": [
+            0.0,
+            0.09499999999999988
+          ],
+          "n": 13
+        },
+        "mean_lead_days": {
+          "mean": 3.0,
+          "ci95": [
+            3.0,
+            3.0
+          ],
+          "n": 2
+        },
+        "day_false_alarm_rate": {
+          "mean": 0.15877577483615918,
+          "ci95": [
+            0.10610385963768014,
+            0.2240082451913401
+          ],
+          "n": 13
+        },
+        "ranking": {
+          "pr_auc": 0.02938431658175132,
+          "roc_auc": 0.5778370003773475,
+          "n_pos": 141,
+          "n_neg": 11728
+        },
+        "n_units_scored": 13
+      }
+    }
+  },
+  "nrc_365_transfer": {
+    "threshold_below_100": {
+      "event_recall": {
+        "mean": 0.2830687830687831,
+        "ci95": [
+          0.18783068783068782,
+          0.3904100529100527
+        ],
+        "n": 63
+      },
+      "mean_lead_days": {
+        "mean": 2.590909090909091,
+        "ci95": [
+          2.227272727272727,
+          2.909090909090909
+        ],
+        "n": 22
+      },
+      "day_false_alarm_rate": {
+        "mean": 0.12700345241970376,
+        "ci95": [
+          0.10044444986406847,
+          0.1563118097592078
+        ],
+        "n": 95
+      },
+      "ranking": {
+        "pr_auc": 0.0636875209758426,
+        "roc_auc": 0.6515124333482832,
+        "n_pos": 260,
+        "n_neg": 20067
+      },
+      "n_units_scored": 95
+    },
+    "ewma_residual": {
+      "event_recall": {
+        "mean": 0.38359788359788355,
+        "ci95": [
+          0.27248677248677244,
+          0.48551587301587296
+        ],
+        "n": 63
+      },
+      "mean_lead_days": {
+        "mean": 2.4827586206896552,
+        "ci95": [
+          2.206896551724138,
+          2.7586206896551726
+        ],
+        "n": 29
+      },
+      "day_false_alarm_rate": {
+        "mean": 0.08367260307909061,
+        "ci95": [
+          0.07002913735974522,
+          0.09534459087225254
+        ],
+        "n": 95
+      },
+      "ranking": {
+        "pr_auc": 0.08124881714378931,
+        "roc_auc": 0.6345028769008437,
+        "n_pos": 260,
+        "n_neg": 20067
+      },
+      "n_units_scored": 95
+    },
+    "isolation_forest": {
+      "event_recall": {
+        "mean": 0.0925925925925926,
+        "ci95": [
+          0.03564814814814815,
+          0.16402116402116404
+        ],
+        "n": 63
+      },
+      "mean_lead_days": {
+        "mean": 2.375,
+        "ci95": [
+          1.875,
+          2.875
+        ],
+        "n": 8
+      },
+      "day_false_alarm_rate": {
+        "mean": 0.11973425856565306,
+        "ci95": [
+          0.09371223252698228,
+          0.14745816390296465
+        ],
+        "n": 95
+      },
+      "ranking": {
+        "pr_auc": 0.02335790422841071,
+        "roc_auc": 0.6391768004055532,
+        "n_pos": 255,
+        "n_neg": 19262
+      },
+      "n_units_scored": 95
+    },
+    "window_autoencoder": {
+      "event_recall": {
+        "mean": 0.08465608465608465,
+        "ci95": [
+          0.026455026455026454,
+          0.1574735449735449
+        ],
+        "n": 63
+      },
+      "mean_lead_days": {
+        "mean": 2.2857142857142856,
+        "ci95": [
+          1.7142857142857142,
+          2.7142857142857144
+        ],
+        "n": 7
+      },
+      "day_false_alarm_rate": {
+        "mean": 0.1060971092639478,
+        "ci95": [
+          0.08453749363399657,
+          0.13052211456574564
+        ],
+        "n": 95
+      },
+      "ranking": {
+        "pr_auc": 0.03149411087600442,
+        "roc_auc": 0.6269422066407293,
+        "n_pos": 255,
+        "n_neg": 19262
+      },
+      "n_units_scored": 95
+    }
+  },
+  "headline": {
+    "best_temporal_method": "ewma_residual",
+    "temporal_event_recall": {
+      "threshold_below_100": {
+        "mean": 0.24445346320346317,
+        "ci95": [
+          0.20121392496392496,
+          0.2968206619769119
+        ],
+        "n": 132
+      },
+      "ewma_residual": {
+        "mean": 0.28158369408369405,
+        "ci95": [
+          0.23395968614718612,
+          0.33591765873015866
+        ],
+        "n": 132
+      },
+      "isolation_forest": {
+        "mean": 0.11441197691197691,
+        "ci95": [
+          0.07927128427128427,
+          0.15200081168831167
+        ],
+        "n": 132
+      },
+      "window_autoencoder": {
+        "mean": 0.10130772005772004,
+        "ci95": [
+          0.07090909090909091,
+          0.13831867784992785
+        ],
+        "n": 132
+      }
+    },
+    "temporal_pr_auc": {
+      "threshold_below_100": 0.05214411594405885,
+      "ewma_residual": 0.04712415330324113,
+      "isolation_forest": 0.024030330823994785,
+      "window_autoencoder": 0.028217983490463023
+    },
+    "nrc_pr_auc": {
+      "threshold_below_100": 0.0636875209758426,
+      "ewma_residual": 0.08124881714378931,
+      "isolation_forest": 0.02335790422841071,
+      "window_autoencoder": 0.03149411087600442
+    }
+  },
+  "figures": [
+    "results/figures/fig1_example_unit_alerts.png",
+    "results/figures/fig2_temporal_event_recall.png",
+    "results/figures/fig3_recall_far_tradeoff.png",
+    "results/figures/fig4_nrc_pr_auc.png",
+    "results/figures/fig5_power_distribution.png"
+  ],
+  "limits": [
+    "Labels are derived from the same public power-status series (derate/outage onsets), not independent work-order tickets.",
+    "EIA NUC_STATUS is derived from NRC status; NRC-365 transfer is a format/freshness check, not a fully independent sensor modality.",
+    "Daily resolution cannot support sub-hour early warning claimed in the original synthetic SRS.",
+    "No claim of plant deployment, operator decision support certification, or closed-loop control.",
+    "Export-control-safe framing: public % power / % outage only; no reactor physics, control-rod, or design details."
+  ]
+}

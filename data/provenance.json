@@ -1,0 +1,24 @@
+{
+  "downloaded_utc": "2026-12-15T06:55:52Z",
+  "datasets": [
+    {
+      "name": "PowerReactorStatusForLast365Days.txt",
+      "url": "https://www.nrc.gov/reading-rm/doc-collections/event-status/reactor-status/PowerReactorStatusForLast365Days.txt",
+      "local_path": "/workspace/data/raw/nrc/PowerReactorStatusForLast365Days.txt",
+      "sha256": "81341ae8a744912009f24b4f72e57004e710d61e5de2471a50b3bae5b050e2d4",
+      "downloaded_utc": "2026-12-15T06:55:52Z",
+      "licence_note": "US federal public data (NRC status reports / EIA open data). No redistribution restrictions identified for research use; cite NRC and EIA as sources.",
+      "bytes": 1313700
+    },
+    {
+      "name": "NUC_STATUS.zip",
+      "url": "https://www.eia.gov/opendata/bulk/NUC_STATUS.zip",
+      "local_path": "/workspace/data/raw/eia/NUC_STATUS.zip",
+      "sha256": "d9c723c62b17f3f15884da51f9029b6c6d70db0e7d942d3242505ae8db741239",
+      "downloaded_utc": "2026-12-15T06:55:52Z",
+      "licence_note": "US federal public data (NRC status reports / EIA open data). No redistribution restrictions identified for research use; cite NRC and EIA as sources.",
+      "bytes": 10871781
+    }
+  ],
+  "eia_extracted_txt_sha256": "09e3a73c440b2c53106d6768d8902b4955e7673fe0ca78f6c43d4879cc66aeaa"
+}
